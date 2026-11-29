@@ -1,0 +1,160 @@
+== 1. Row counts and keys
+  country: 32 rows (dictionary says 32) OK
+  date: 28 rows (dictionary says 28) OK
+  health_system: 212 rows (dictionary says 212) OK
+  health_performance: 5936 rows (dictionary says 5936) OK
+  workforce: 1484 rows (dictionary says 1484) OK
+  country.country_id unique: True
+  date.date_id unique: True
+  health_system.system_id unique: True
+  health_performance.perf_id unique: True
+  workforce.workforce_id unique: True
+  perf unique on (system_id, date_id): True
+  workforce unique on (system_id, survey_year): True
+  years: 2018-2024, survey years: [np.int64(2018), np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]
+  regions per country: [(4, 13), (8, 17), (12, 2)]
+== 2. Referential integrity
+  health_performance: system_id all in health_system True, country_id all in country True, date_id all in date True
+  health_performance: fact country_id matches region's country True
+  workforce: system_id all in health_system True, country_id all in country True, date_id all in date True
+  workforce: fact country_id matches region's country True
+  workforce date_id is Q4 of survey_year: True
+== 3. Missing values (count of nulls per column; only non-zero shown)
+  country: none
+  date: none
+  health_system: none
+  health_performance: none
+  workforce: none
+== 4. Value ranges
+                                 min     mean       max
+beds_per_1000                   0.24     3.75     14.60
+icu_occupancy_pct              42.80    75.01     94.20
+ed_4hr_pct                     31.80    74.36     92.60
+elective_wait_weeks             4.20    12.37     45.20
+excess_mortality_per_100k     -15.50    11.34    100.10
+mortality_per_1000              4.53     8.67     14.64
+readmission_30d_pct             7.80    13.24     21.20
+avg_length_of_stay_days         3.40     7.33     21.70
+cardiovascular_prevalence_pct   1.72     9.02     14.45
+diabetes_prevalence_pct         1.15     7.34     21.77
+cancer_incidence_per_100k      34.90   545.89    895.70
+respiratory_illness_pct         3.76     9.35     14.69
+health_spend_per_capita_usd    23.00  4761.48  13988.00
+                             min   mean    max
+doctors_per_1000            0.05   3.05   6.17
+nurses_per_1000             0.54   9.10  21.06
+vacancy_rate_pct            2.80   8.62  25.60
+burnout_index              48.10  65.20  86.20
+international_recruit_pct   0.30  15.94  51.50
+== 5. Within-country share of variance (within-country variance / total variance)
+   Low share = the column is essentially country-level.
+  workforce.doctors_per_1000: within-country 2.3%; between regions in same country & period 2.0%
+  workforce.nurses_per_1000: within-country 2.1%; between regions in same country & period 1.9%
+  workforce.vacancy_rate_pct: within-country 63.3%; between regions in same country & period 37.5%
+  workforce.burnout_index: within-country 85.7%; between regions in same country & period 27.6%
+  workforce.international_recruit_pct: within-country 2.8%; between regions in same country & period 2.7%
+  health_performance.beds_per_1000: within-country 1.8%; between regions in same country & period 1.7%
+  health_performance.icu_occupancy_pct: within-country 54.3%; between regions in same country & period 17.5%
+  health_performance.ed_4hr_pct: within-country 54.6%; between regions in same country & period 10.0%
+  health_performance.elective_wait_weeks: within-country 61.8%; between regions in same country & period 12.0%
+  health_performance.avg_length_of_stay_days: within-country 3.4%; between regions in same country & period 3.1%
+  health_performance.health_spend_per_capita_usd: within-country 2.0%; between regions in same country & period 0.4%
+  health_performance.readmission_30d_pct: within-country 83.0%; between regions in same country & period 77.9%
+  health_performance.excess_mortality_per_100k: within-country 91.0%; between regions in same country & period 2.9%
+== 6. Headline numbers
+             burnout_index  vacancy_rate_pct
+survey_year                                 
+2018                  58.1               6.8
+2019                  60.1               7.1
+2020                  65.5               8.4
+2021                  69.2               9.7
+2022                  72.3              11.1
+2023                  67.6               9.3
+2024                  63.7               8.0
+  burnout_index mean, 2018: 58.1 index 0-100   (plan said: 58.1)
+  burnout_index mean, peak year (2022): 72.3 index 0-100   (plan said: 72.3 (2022))
+  burnout_index mean, 2024: 63.7 index 0-100   (plan said: 63.7)
+  vacancy_rate_pct mean, 2018: 6.8 %   (plan said: 6.8)
+  vacancy_rate_pct mean, peak year (2022): 11.1 %   (plan said: 11.1)
+  vacancy_rate_pct mean, 2024: 8.0 %   (plan said: 8.0)
+                ed_4hr_pct  elective_wait_weeks
+pandemic_phase                                 
+Acute Pandemic        77.4                 15.2
+Post-Pandemic         70.3                 12.2
+Pre-Pandemic          81.1                  9.2
+Recovery              65.1                 15.0
+      ed_4hr_pct  elective_wait_weeks
+year                                 
+2018        81.2                  9.0
+2019        81.2                  9.0
+2020        80.8                 12.5
+2021        71.9                 17.0
+2022        64.9                 14.6
+2023        69.1                 12.8
+2024        71.5                 11.7
+  ed_4hr_pct mean, Pre-Pandemic phase: 81.1 %   (plan said: 81.1)
+  ed_4hr_pct mean, Post-Pandemic phase: 70.3 %   (plan said: 70.3 (2023-24))
+  ed_4hr_pct lowest quarter: 64.6 (2022 Q3) %   (plan said: )
+  elective_wait_weeks mean, Pre-Pandemic: 9.2 weeks   (plan said: 9.2)
+  elective_wait_weeks mean, Acute Pandemic: 15.2 weeks   (plan said: 15.2)
+  elective_wait_weeks mean, Post-Pandemic: 12.2 weeks   (plan said: 12.2 (2023-24))
+                2019  2021  2024  post_2023_24  pre_phase  post_minus_pre
+country_name                                                             
+Germany          8.8  22.3   8.9           9.1        9.1             0.0
+Norway           7.8  13.4   7.9           7.9        8.0            -0.0
+Finland          8.5  13.1   8.6           8.7        8.5             0.1
+Sweden           8.9  14.9   9.0           9.1        9.0             0.2
+Denmark          8.8  15.5   9.1           9.0        8.8             0.3
+New Zealand      6.3   7.5   6.8           7.0        6.3             0.7
+Japan            9.3  11.6  10.2          10.9        9.4             1.5
+China           10.1  12.9  11.6          12.1       10.3             1.8
+South Korea     12.7  15.3  14.1          14.6       12.8             1.8
+Australia        8.5  11.8  10.0          10.9        8.6             2.4
+Egypt            7.3  13.4   9.4           9.9        7.6             2.4
+United States    5.8  11.6   7.8           8.3        5.9             2.4
+Rwanda           8.3  13.6  10.7          11.2        8.5             2.7
+Nigeria         11.2  18.8  14.1          14.2       11.2             3.0
+Switzerland      8.4  15.8  11.3          11.7        8.6             3.1
+Canada           6.7  14.7   9.4          10.0        6.9             3.1
+Austria          8.3  15.6  11.1          11.6        8.2             3.3
+Mexico          10.1  18.6  13.2          13.7       10.2             3.5
+Ireland          7.7  17.4  11.2          11.9        8.0             3.9
+Spain            9.2  17.7  12.5          13.1        9.3             3.9
+Uganda          11.2  20.8  14.9          15.4       11.3             4.0
+Kenya           10.6  20.7  14.0          14.7       10.6             4.1
+India           10.4  21.1  14.1          14.8       10.6             4.2
+Ethiopia        11.4  21.9  15.1          15.9       11.6             4.3
+Türkiye         10.7  23.6  14.0          15.5       11.0             4.6
+Brazil          12.9  23.6  16.8          17.4       12.7             4.7
+Italy           10.1  21.4  14.3          15.0       10.3             4.7
+Malawi          10.6  22.1  14.4          15.8       11.0             4.8
+South Africa    14.6  28.0  18.7          19.4       14.5             4.9
+Netherlands      9.1  22.8  13.8          15.0        9.5             5.5
+United Kingdom   7.8  13.8  15.5          15.6        8.0             7.7
+France           9.8  31.4  16.4          17.9       10.1             7.8
+  elective_wait_weeks Norway: 2024 vs 2019: 7.9 vs 7.8 weeks   (plan said: returned to pre-pandemic level)
+  elective_wait_weeks Germany: 2024 vs 2019: 8.9 vs 8.8 weeks   (plan said: returned to pre-pandemic level)
+  elective_wait_weeks Finland: 2024 vs 2019: 8.6 vs 8.5 weeks   (plan said: returned to pre-pandemic level)
+  elective_wait_weeks Sweden: 2024 vs 2019: 9.0 vs 8.9 weeks   (plan said: returned to pre-pandemic level)
+  elective_wait_weeks Denmark: 2024 vs 2019: 9.1 vs 8.8 weeks   (plan said: returned to pre-pandemic level)
+  elective_wait_weeks UK, Post-Pandemic vs Pre-Pandemic: 15.6 vs 8.0 weeks   (plan said: 15.6 vs 8.0)
+  elective_wait_weeks UK, 2024 vs 2019: 15.5 vs 7.8 weeks   (plan said: )
+  corr(vacancy, burnout), all region-years: 0.58 Pearson r   (plan said: 0.58)
+  corr(vacancy, burnout), within countries: 0.73 Pearson r   (plan said: 0.73)
+  corr(vacancy year t, ED 4hr year t+1): -0.43 Pearson r   (plan said: -0.43)
+  corr(vacancy year t, elective wait year t+1): 0.21 Pearson r   (plan said: 0.21)
+  corr(vacancy t, ED t+1), within countries: -0.45 Pearson r   (plan said: )
+income_group
+High income            3.78
+Low income             0.11
+Lower middle income    0.55
+Upper middle income    1.90
+  doctors_per_1000, High income: 3.78 per 1,000   (plan said: 3.7)
+  doctors_per_1000, Low income: 0.11 per 1,000   (plan said: 0.1)
+  vacant doctor+nurse posts implied, 2024, all regions: 3091000 posts   (plan said: )
+
+Wrote 27 rows to docs/headline_numbers.csv
+== 7. Simulated files
+  workforce_extension rows 1484; workforce_id matches official True
+  country_workforce_economics rows 32; country_id matches True
+  international_recruit_flows rows 212; destinations 32; share sums min 100.0 max 100.0
