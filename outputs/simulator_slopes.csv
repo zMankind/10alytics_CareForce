@@ -1,0 +1,5 @@
+model,term,coef,se,ci_low,ci_high,n,se_type
+burnout ~ vacancy + country + year FE,vacancy,0.9541320512384619,0.05491821119986762,0.8464943351913572,1.0617697672855666,1484,clustered by country
+ed_next ~ vacancy + country + year FE,vacancy,0.022714024150205125,0.07025766907594856,-0.11498847687638755,0.1604165251767978,1272,clustered by country
+ed_next ~ vacancy + burnout + country + year FE,vacancy,-0.04246094125425018,0.08650894028168765,-0.2120153485470843,0.12709346603858393,1272,clustered by country
+ed_next ~ vacancy + burnout + country + year FE,burnout,0.07049342075146985,0.05577570795795736,-0.038824958058350664,0.17981179956129034,1272,clustered by country

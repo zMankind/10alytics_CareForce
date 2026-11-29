@@ -1,0 +1,33 @@
+country_id,country_name,iso3,income_group,intl_recruit_pct,doctors_per_1000,dependent,vulnerable,who_safeguards_list,recommendation,year
+1,United Kingdom,GBR,High income,30.3,3.0700000000000003,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+2,Ireland,IRL,High income,39.825,3.55,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+3,France,FRA,High income,11.025,3.54875,False,False,,No recruitment flag.,2024
+4,Germany,DEU,High income,12.95,4.6725,False,False,,No recruitment flag.,2024
+5,Netherlands,NLD,High income,3.0125,3.9975,False,False,,No recruitment flag.,2024
+6,Austria,AUT,High income,7.6125,5.59625,False,False,,No recruitment flag.,2024
+7,Switzerland,CHE,High income,40.85,4.51375,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+8,Sweden,SWE,High income,27.25,4.79,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+9,Norway,NOR,High income,39.975,5.08875,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+10,Denmark,DNK,High income,8.525,4.4624999999999995,False,False,,No recruitment flag.,2024
+11,Finland,FIN,High income,13.1875,3.9875,False,False,,No recruitment flag.,2024
+12,Spain,ESP,High income,8.3,4.3825,False,False,,No recruitment flag.,2024
+13,Italy,ITA,High income,1.2375,4.2749999999999995,False,False,,No recruitment flag.,2024
+14,United States,USA,High income,25.825,2.8066666666666666,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+15,Canada,CAN,High income,25.3,2.40875,False,False,,No recruitment flag.,2024
+16,Australia,AUS,High income,32.4625,4.0725,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+17,New Zealand,NZL,High income,42.6,3.7575,True,False,,Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the International Recruitment of Health Personnel).,2024
+18,Japan,JPN,High income,0.475,2.66125,False,False,,No recruitment flag.,2024
+19,South Korea,KOR,High income,0.4625,2.57125,False,False,,No recruitment flag.,2024
+20,Brazil,BRA,Upper middle income,1.8499999999999999,2.4,False,False,,No recruitment flag.,2024
+21,Mexico,MEX,Upper middle income,1.225,2.3675,False,False,,No recruitment flag.,2024
+22,Türkiye,TUR,Upper middle income,1.075,1.96,False,False,,No recruitment flag.,2024
+23,China,CHN,Upper middle income,0.45,2.0975,False,False,,No recruitment flag.,2024
+24,South Africa,ZAF,Upper middle income,7.925000000000001,0.8474999999999999,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+25,India,IND,Lower middle income,0.6,0.9550000000000001,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+26,Nigeria,NGA,Lower middle income,0.9,0.41,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+27,Kenya,KEN,Lower middle income,3.15,0.16999999999999998,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+28,Egypt,EGY,Lower middle income,0.9750000000000001,0.75,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+29,Ethiopia,ETH,Low income,1.85,0.07250000000000001,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+30,Uganda,UGA,Low income,6.0,0.1925,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+31,Malawi,MWI,Low income,15.475,0.05,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
+32,Rwanda,RWA,Low income,8.55,0.13,False,True,,Exposed to outward recruitment; monitor departures and use bilateral agreements.,2024
