@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CareForce Twin self-test</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px}li.fail{color:#a00}li.pass{color:#176c65}#summary{font-weight:700;font-size:18px}</style></head>
+<body><h1>CareForce Twin self-test</h1><p id="summary">Running…</p><ol id="out"></ol>
+<iframe id="frame" title="dashboard under test" style="width:1200px;height:800px;border:1px solid #ccc"></iframe>
+<script src="model_outputs.js"></script>
+<script>
+(async () => {
+  const out = document.getElementById('out'), results = [];
+  const check = (name, ok, detail = '') => { results.push(ok); out.insertAdjacentHTML('beforeend', `<li class="${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}: ${name}${detail ? ' (' + detail + ')' : ''}</li>`); };
+  const CF = window.CF;
+  check('model_outputs.js loaded', !!CF);
+
+  // Data checks.
+  check('32 countries, 212 regions', CF.countries.length === 32 && CF.regions.length === 212, `${CF.countries.length}, ${CF.regions.length}`);
+  const latest = String(CF.meta.latest_year);
+  const top5 = CF.regions.slice().sort((a, b) => b.strain_by_year[latest] - a.strain_by_year[latest]).slice(0, 5);
+  for (const r of top5) {
+    const rows = CF.simulator.by_region[String(r.system_id)];
+    const at = (d) => rows.find((x) => x.d === d).posts_to_fill;
+    check(`slider d=0 and d=5 finite, non-negative: ${r.name}`, Number.isFinite(at(0)) && Number.isFinite(at(5)) && at(0) >= 0 && at(5) >= at(0), `${at(0)} → ${Math.round(at(5))}`);
+  }
+  const hn = (metric) => Number((CF.headline_numbers.find((h) => h.metric === metric) || {}).value);
+  const o24 = CF.series.overall_by_year.find((x) => x.t === 2024), o18 = CF.series.overall_by_year.find((x) => x.t === 2018);
+  check('2024 burnout matches headline_numbers', Math.abs(o24.burnout - hn('burnout_index mean, 2024')) < 0.05, `${o24.burnout} vs ${hn('burnout_index mean, 2024')}`);
+  check('2018 burnout matches headline_numbers', Math.abs(o18.burnout - hn('burnout_index mean, 2018')) < 0.05);
+  check('2024 vacancy matches headline_numbers', Math.abs(o24.vacancy - hn('vacancy_rate_pct mean, 2024')) < 0.05);
+  check('vacancy/burnout r matches headline_numbers', Math.abs(CF.series.corr_vacancy_burnout_all - hn('corr(vacancy, burnout), all region-years')) < 0.005);
+
+  // Render checks: every country loads with numbers in the KPIs and its regions listed.
+  const frame = document.getElementById('frame');
+  const load = (q) => new Promise((res) => { frame.onload = () => setTimeout(res, 50); frame.src = 'index.html' + q; });
+  for (const c of [{ iso3: '', name: 'All countries', country_id: null }, ...CF.countries]) {
+    await load(c.iso3 ? `?country=${c.iso3}` : '');
+    const d = frame.contentDocument;
+    const kpis = d.querySelector('#kpis').textContent;
+    const nReg = d.querySelectorAll('#regionList button[data-region]').length;
+    const expected = c.country_id ? CF.regions.filter((r) => r.country_id === c.country_id).length : 0;
+    const brief = d.querySelector('#briefText').textContent;
+    check(`renders: ${c.name}`, !kpis.includes('—') && nReg === expected && brief.length > 50 && !brief.includes('NaN'), `${nReg}/${expected} regions`);
+  }
+  // A region link renders its detail.
+  await load(`?region=${top5[0].system_id}`);
+  check('region link renders detail', frame.contentDocument.querySelector('#regionDetail').textContent.includes(top5[0].name));
+
+  const failed = results.filter((x) => !x).length;
+  document.getElementById('summary').textContent = failed ? `${failed} of ${results.length} checks FAILED` : `All ${results.length} checks passed`;
+  document.title = failed ? 'SELFTEST FAIL' : 'SELFTEST PASS';
+})();
+</script></body></html>
