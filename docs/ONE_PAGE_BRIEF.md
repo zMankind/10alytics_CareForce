@@ -1,11 +1,11 @@
-# CareForce Twin: one-page brief (DRAFT for team sign-off)
+# CareForce: one-page brief (DRAFT for team sign-off)
 
 10Alytics Global Hackathon 2026, Track 1 (Health). Team 263.
 Synthetic data: every performance, workforce and spending figure is simulated. These findings do not describe any real health system.
 
 **Problem.** As vacancies and staff burnout rose, the share of emergency patients seen within 4 hours fell from 81.1% before the pandemic to 70.3% after it. Planners have no simple way to see where to hire, how many posts to fill, or whether they are draining poorer countries to do it.
 
-**Evidence (official data, method in `headline_numbers.csv`)**
+**Evidence (official data, method in `data/processed/headline_numbers.csv`)**
 - Burnout rose from 58.1 (2018) to a peak of 72.3 (2022) and was 63.7 in 2024. Vacancies rose from 6.8% to 11.1% and fell back to 8.0%.
 - Vacancy and burnout move together: r = 0.58 across all region-years, and 0.73 within countries.
 - Last year's vacancy rate correlates at −0.43 with this year's ED 4-hour share. The link to elective waits is weaker, at 0.21. These are correlations, not proof of cause.
@@ -16,7 +16,7 @@ Synthetic data: every performance, workforce and spending figure is simulated. T
 
 **What we deliver**
 1. The analytical report the brief asks for: executive summary, five analysis areas, method notes and recommendations, with a synthetic-data footer on every chart.
-2. CareForce Twin, the interactive tool that puts the recommendations into practice: strain radar, vacancy slider with uncertainty bands, posts-to-fill calculator, a country-level recruitment lens, and a "what this data can and can't show" panel.
+2. CareForce, the interactive tool that puts the recommendations into practice: strain radar, vacancy slider with uncertainty bands, posts-to-fill calculator, a country-level recruitment lens, and a "what this data can and can't show" panel.
 
 **What we will not claim**
 - That vacancies cause ED decline.

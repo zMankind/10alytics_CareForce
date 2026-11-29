@@ -1,6 +1,6 @@
 # Dashboard changes, 29 Nov 2026
 
-Starting point: the dashboard in `HCK.zip`. `HCK.zip` itself was not changed. The updated dashboard is in `careforce-twin/dashboard/`.
+Starting point: the dashboard in `HCK.zip`. `HCK.zip` itself was not changed. The updated dashboard is in `dashboard/`. (This log predates Part 2: `data.js` and `build_data.py` were later replaced by `model_outputs.js`, written by `model/export.py`.)
 
 Every number was checked against the official CSVs with an independent Python calculation. The page loads with no JavaScript errors in headless Chrome for: all countries, United Kingdom 2018, India 2022, Malawi 2024, and an invalid link (which falls back to all countries).
 

@@ -10,9 +10,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from load_data import ROOT
+from load_data import PROCESSED_DIR
 
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 CAVEAT = ("Staffing is country-level in this dataset, so regions within a country "
           "differ by vacancies and burnout only.")
 METHOD = ("Mean of three percentile ranks (0-100) across all 1,484 region-years: vacancy rate, "

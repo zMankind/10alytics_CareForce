@@ -30,10 +30,10 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import mean_absolute_error, r2_score
 
-from load_data import ROOT
+from load_data import FIGURES_DIR, PROCESSED_DIR
 
 warnings.filterwarnings("ignore", category=FutureWarning)
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 SEED = 2026
 BASE_FEATS = ["vacancy", "burnout", "staff", "beds_t", "log_spend_t", "resp_t", "icu_t"]
 TARGETS = {  # target -> (current value used by persistence, lag feature for gbm_with_lag)
@@ -178,7 +178,8 @@ def figure(expl: dict) -> None:
     ax.set_title("What the ED model relies on (next-year ED 4-hour share)")
     fig.text(0.01, 0.01, "Source: 10Alytics synthetic dataset (fictional regions). Not real health-system data.", fontsize=7, color="#555")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(OUT / "figures" / ("shap_summary.png" if expl["method"] == "shap" else "feature_importance.png"), dpi=150)
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES_DIR / ("shap_summary.png" if expl["method"] == "shap" else "feature_importance.png"), dpi=150)
     plt.close(fig)
 
 

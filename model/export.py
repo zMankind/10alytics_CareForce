@@ -1,6 +1,6 @@
 """Export everything the dashboard needs into one file.
 
-Writes outputs/model_outputs.json and dashboard/model_outputs.js
+Writes data/processed/model_outputs.json and dashboard/model_outputs.js
 (window.CF = {...}) so the page works from file:// with no network.
 """
 from __future__ import annotations
@@ -11,9 +11,9 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from load_data import ROOT, load_official, load_simulated
+from load_data import PROCESSED_DIR, ROOT, load_official, load_simulated
 
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 FOOTER = "Synthetic data. Associations, not proven causes."
 CHART_FOOTER = "Source: 10Alytics synthetic dataset (fictional regions). Not real health-system data."
 SIM_FOOTER = "Includes team-simulated assumptions (SIMULATED_SUPPLEMENTARY)."
@@ -106,7 +106,7 @@ def build(panel, strain_regions, strain_country, strain_meta, summary, gate, exp
     }
 
     flows = load_simulated()["international_recruit_flows"]
-    hn = pd.read_csv(ROOT / "docs" / "headline_numbers.csv").fillna("")
+    hn = pd.read_csv(PROCESSED_DIR / "headline_numbers.csv").fillna("")
     assumptions = [
         {"name": "Posts counted as head count, one person per post", "value": None, "unit": "", "provenance": "TEAM_CHOICE", "editable": False},
         {"name": "Funded posts held constant when posts are filled", "value": None, "unit": "", "provenance": "TEAM_CHOICE", "editable": False},

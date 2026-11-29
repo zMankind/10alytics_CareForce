@@ -1,7 +1,9 @@
 """Part 1.5 data audit: integrity checks and headline numbers.
 
 Run from the project root:  python3 notebooks/01_data_audit.py
-Writes:  docs/headline_numbers.csv  and  docs/data_audit_output.txt (stdout)
+Writes:  data/processed/headline_numbers.csv
+The printed audit is kept in data/processed/data_audit_output.txt:
+    python3 notebooks/01_data_audit.py > data/processed/data_audit_output.txt
 
 Every headline number is computed here with its filter written next to it.
 Averages are unweighted means over region rows unless stated otherwise.
@@ -15,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "model"))
-from load_data import ROOT, load_official, load_simulated  # noqa: E402
+from load_data import PROCESSED_DIR, load_official, load_simulated  # noqa: E402
 
 t = load_official()
 country, date, hs, perf, wf = (t[k] for k in
@@ -192,8 +194,9 @@ record("vacant doctor+nurse posts implied, 2024, all regions", int(round(vacant.
        "sum over regions of filled/(1-v)*v; filled = (doctors+nurses per 1,000) x population_thousands", "")
 
 out = pd.DataFrame(rows)
-out.to_csv(ROOT / "docs" / "headline_numbers.csv", index=False)
-print(f"\nWrote {len(out)} rows to docs/headline_numbers.csv")
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+out.to_csv(PROCESSED_DIR / "headline_numbers.csv", index=False)
+print(f"\nWrote {len(out)} rows to data/processed/headline_numbers.csv")
 
 print("== 7. Simulated files")
 s = load_simulated()

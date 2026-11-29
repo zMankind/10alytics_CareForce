@@ -17,6 +17,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL_DIR = ROOT / "data" / "official"
 SIMULATED_DIR = ROOT / "data" / "simulated"
+PROCESSED_DIR = ROOT / "data" / "processed"  # everything the pipeline generates
+FIGURES_DIR = ROOT / "docs" / "figures"        # charts for the report and deck
 SIMULATED_TAG = "SIMULATED_SUPPLEMENTARY"
 
 OFFICIAL_FILES = {

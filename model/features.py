@@ -11,9 +11,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from load_data import ROOT, load_official
+from load_data import PROCESSED_DIR, load_official
 
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 PERF_COLS = {
     "ed_4hr_pct": "ed", "elective_wait_weeks": "elective", "beds_per_1000": "beds",
     "health_spend_per_capita_usd": "spend", "respiratory_illness_pct": "resp", "icu_occupancy_pct": "icu",
@@ -55,7 +55,7 @@ def build_panel() -> pd.DataFrame:
 
 
 def main() -> pd.DataFrame:
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     build_panel().to_csv(OUT / "panel.csv", index=False)
     # Every later step uses the saved file, so the pipeline and standalone runs give identical results
     # (a CSV round trip changes floats by ~1e-14, which can move gradient-boosting splits).

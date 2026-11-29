@@ -1,8 +1,8 @@
-# CareForce Twin: Part 1 Foundation
+# CareForce: Part 1 Foundation
 
 Status as of Sat 28 Nov 2026. Each item is marked **Done**, **Verified** (checked against the files), or **Needs a person** (it can't be settled from the files in this folder).
 
-Sources used: `data/official/CHALLENGE_BRIEF.docx`, `data/official/DATA_DICTIONARY.md`, `data/simulated/SUPPLEMENT_DATA_DICTIONARY.md`, the official CSVs, and the two plan documents. Every number below comes from `notebooks/01_data_audit.py`. The full output is in `docs/data_audit_output.txt`.
+Sources used: `docs/CHALLENGE_BRIEF.docx`, `data/official/DATA_DICTIONARY.md`, `data/simulated/SUPPLEMENT_DATA_DICTIONARY.md`, the official CSVs, and the two plan documents. Every number below comes from `notebooks/01_data_audit.py`. The full output is in `data/processed/data_audit_output.txt`.
 
 ---
 
@@ -12,7 +12,7 @@ The official brief (`CHALLENGE_BRIEF.docx`) sets a different task from the one o
 
 | | Official brief | Our plan |
 |---|---|---|
-| Title | "Healthcare Capacity, Supplies and Waste (Track 1: Health)" | CareForce Twin, a workforce decision tool |
+| Title | "Healthcare Capacity, Supplies and Waste (Track 1: Health)" | CareForce, a workforce decision tool |
 | Our role | "Healthcare operations analyst advising a regional health authority" | Builders of an AI decision-support tool |
 | Deliverable | "A professional analytical report" with an executive summary (3 to 5 findings, each with a number, plus a headline recommendation), detailed analysis with visualisations, method notes, and actionable insights | Dashboard, live demo, 5-minute pitch, video |
 | Coverage | Five analysis areas: (1) the pandemic shock in acute care, (2) the elective backlog, (3) health spending UK vs EU, (4) the workforce under strain, (5) long-running disease trends | Mostly area 4, plus ED (area 1) and elective waits (area 2) |
@@ -24,7 +24,7 @@ Three more points from the brief:
 - The plan's six judging criteria and weights (20/20/20/20/10/10), the pitch format and the public vote **don't appear in any file in this folder**. They may be on the rules page, but they can't be checked here.
 - The plan says "the 'workplace' is the hospital" to fit the hackathon theme. The brief doesn't mention a workplace theme. Check where this came from.
 
-**Recommendation (for the team to decide):** make the report the main submission, because it's the only deliverable the brief names. Cover all five analysis areas, with numbers and method notes. Present CareForce Twin as the "Actionable insights" section and the live demo. Most of the analysis for area 4 is already in `headline_numbers.csv`. This is the biggest decision in Part 1. Make it before the scope is frozen.
+**Recommendation (for the team to decide):** make the report the main submission, because it's the only deliverable the brief names. Cover all five analysis areas, with numbers and method notes. Present CareForce as the "Actionable insights" section and the live demo. Most of the analysis for area 4 is already in `headline_numbers.csv`. This is the biggest decision in Part 1. Make it before the scope is frozen.
 
 ---
 
@@ -88,7 +88,7 @@ The three personas in the plan (Amara, David, Dr Banda) are **illustrative, not 
 
 Small note: the dictionary calls the performance file `health_performance.csv`, but the file supplied is `fact_health_performance.csv`. The loader handles this.
 
-**Headline numbers.** All 27 numbers are in `docs/headline_numbers.csv`, each with its table, filter and method. Every figure in the project plan reproduces exactly, with one rounding correction:
+**Headline numbers.** All 27 numbers are in `data/processed/headline_numbers.csv`, each with its table, filter and method. Every figure in the project plan reproduces exactly, with one rounding correction:
 
 | Plan said | Measured | Verdict |
 |---|---|---|
@@ -152,7 +152,7 @@ The plan's priority table stands, with three additions from this audit:
 
 | Item | Status |
 |---|---|
-| Folders `data/official`, `data/simulated`, `notebooks`, `model`, `dashboard`, `docs` | **Done** (this folder, `careforce-twin/`). It isn't a git repository yet |
+| Folders `data/official`, `data/simulated`, `notebooks`, `model`, `dashboard`, `docs` | **Done** (this repository, `careforce/`) |
 | Shared drive, team chat, check-in times (08:00, 13:00, 18:00, 22:00) | Needs a person |
 | Every member registered on the platform, Track 1 selected | Needs a person |
 

@@ -1,6 +1,18 @@
-__MACOSX/
+# Python
 __pycache__/
+*.py[cod]
 .pytest_cache/
-.DS_Store
-*.pyc
 .venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
+
+# Local scratch
+*.log
+*.zip
+.env

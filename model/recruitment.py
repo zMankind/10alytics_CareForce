@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import pandas as pd
 
-from load_data import ROOT, load_simulated
+from load_data import PROCESSED_DIR, load_simulated
 
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 YEAR = 2024
 TXT_DEPENDENT = ("Prioritise domestic training and retention; treat posts to fill as a domestic-pipeline target; "
                  "avoid active recruitment from vulnerable systems (WHO Global Code of Practice on the "

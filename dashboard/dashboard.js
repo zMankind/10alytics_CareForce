@@ -1,4 +1,4 @@
-/* CareForce Twin dashboard.
+/* CareForce dashboard.
  * Reads only window.CF (dashboard/model_outputs.js, written by `python run_all.py`).
  * No network calls, no live model: every number shown comes from that file.
  */
@@ -337,7 +337,7 @@
     const loco = card.filter((r) => r.split === 'loco'), time = card.filter((r) => r.split === 'time');
     const tm = (m) => time.find((r) => r.model === m);
     $('#modelCard').innerHTML = "<h3>Predicting next year's ED 4-hour share</h3>" +
-      (v.headline_mode === 'descriptive' ? "<p class=\"callout\"><strong>Our models did not beat last year's value; we show associations only.</strong> The strongest baseline is last year's value plus the average yearly change.</p>" : '') +
+      (v.headline_mode === 'descriptive' ? "<p class=\"callout\"><strong>Our models did not beat the strongest baseline (last year's value plus the average yearly change); we show associations only.</strong></p>" : '') +
       `<div class="tablewrap"><table class="datatable compact"><thead><tr><th>Model</th><th>LOCO MAE</th><th>LOCO median R²</th><th>Time-split MAE</th><th>Error vs strongest baseline (LOCO)</th><th>n</th></tr></thead><tbody>${
         loco.map((r) => `<tr${r.model === g.ed_next.best_model ? ' class="is-selected"' : ''}><td>${esc(MODEL_LABEL[r.model] || r.model)}</td><td>${fmt(r.pooled_mae, 2)}</td><td>${fmt(r.median_fold_r2, 2)}</td><td>${tm(r.model) ? fmt(tm(r.model).pooled_mae, 2) : '—'}</td><td>${signed(-r.mae_improvement_pct, 1)}%</td><td>${r.n}</td></tr>`).join('')
       }</tbody></table></div>` +

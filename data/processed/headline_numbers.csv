@@ -1,0 +1,97 @@
+metric,value,unit,table,filter,method,plan_value
+"burnout_index mean, 2018",58.1,index 0-100,workforce,"survey_year = 2018, all 212 regions",unweighted mean of region rows,58.1
+"burnout_index mean, peak year (2022)",72.3,index 0-100,workforce,"survey_year = 2022, all regions",unweighted mean; peak = max over survey years,72.3 (2022)
+"burnout_index mean, 2024",63.7,index 0-100,workforce,survey_year = 2024,unweighted mean,63.7
+"vacancy_rate_pct mean, 2018",6.8,%,workforce,survey_year = 2018,unweighted mean,6.8
+"vacancy_rate_pct mean, peak year (2022)",11.1,%,workforce,survey_year = 2022,unweighted mean; peak = max over survey years,11.1
+"vacancy_rate_pct mean, 2024",8.0,%,workforce,survey_year = 2024,unweighted mean,8.0
+"ed_4hr_pct mean, Pre-Pandemic phase",81.1,%,health_performance,pandemic_phase = Pre-Pandemic (2018 Q1-2020 Q1),unweighted mean of region-quarters,81.1
+"ed_4hr_pct mean, Post-Pandemic phase",70.3,%,health_performance,pandemic_phase = Post-Pandemic (2023 Q1-2024 Q4),unweighted mean of region-quarters,70.3 (2023-24)
+ed_4hr_pct lowest quarter,64.6 (2022 Q3),%,health_performance,"all regions, each quarter",min over quarters of the all-region mean,
+"elective_wait_weeks mean, Pre-Pandemic",9.2,weeks,health_performance,pandemic_phase = Pre-Pandemic,unweighted mean of region-quarters,9.2
+"elective_wait_weeks mean, Acute Pandemic",15.2,weeks,health_performance,pandemic_phase = Acute Pandemic,unweighted mean of region-quarters,15.2
+"elective_wait_weeks mean, Post-Pandemic",12.2,weeks,health_performance,pandemic_phase = Post-Pandemic,unweighted mean of region-quarters,12.2 (2023-24)
+elective_wait_weeks Norway: 2024 vs 2019,7.9 vs 7.8,weeks,health_performance,"country = Norway, calendar years 2019 and 2024",unweighted mean of region-quarters,returned to pre-pandemic level
+elective_wait_weeks Germany: 2024 vs 2019,8.9 vs 8.8,weeks,health_performance,"country = Germany, calendar years 2019 and 2024",unweighted mean of region-quarters,returned to pre-pandemic level
+elective_wait_weeks Finland: 2024 vs 2019,8.6 vs 8.5,weeks,health_performance,"country = Finland, calendar years 2019 and 2024",unweighted mean of region-quarters,returned to pre-pandemic level
+elective_wait_weeks Sweden: 2024 vs 2019,9.0 vs 8.9,weeks,health_performance,"country = Sweden, calendar years 2019 and 2024",unweighted mean of region-quarters,returned to pre-pandemic level
+elective_wait_weeks Denmark: 2024 vs 2019,9.1 vs 8.8,weeks,health_performance,"country = Denmark, calendar years 2019 and 2024",unweighted mean of region-quarters,returned to pre-pandemic level
+"elective_wait_weeks UK, Post-Pandemic vs Pre-Pandemic",15.6 vs 8.0,weeks,health_performance,country = United Kingdom; phases Post-Pandemic and Pre-Pandemic,unweighted mean of region-quarters,15.6 vs 8.0
+"elective_wait_weeks UK, 2024 vs 2019",15.5 vs 7.8,weeks,health_performance,country = United Kingdom; calendar years,unweighted mean of region-quarters,
+"corr(vacancy, burnout), all region-years",0.58,Pearson r,workforce,"all 1,484 region-years",Pearson on raw values,0.58
+"corr(vacancy, burnout), within countries",0.73,Pearson r,workforce,all region-years,Pearson after subtracting each country's mean (country-demeaned),0.73
+"corr(vacancy year t, ED 4hr year t+1)",-0.43,Pearson r,workforce + health_performance,region-years with survey_year 2018-2023 (n=1272),"Pearson, pooled raw values; ED = mean of the 4 quarters of year t+1",-0.43
+"corr(vacancy year t, elective wait year t+1)",0.21,Pearson r,workforce + health_performance,same as above (n=1272),"Pearson, pooled raw values",0.21
+"corr(vacancy t, ED t+1), within countries",-0.45,Pearson r,workforce + health_performance,"same rows, country-demeaned",Pearson after country demeaning,
+"doctors_per_1000, High income",3.78,"per 1,000",workforce,"income_group = High income, all survey years",mean of country means (each country = mean of its region-years),3.7
+"doctors_per_1000, Low income",0.11,"per 1,000",workforce,"income_group = Low income, all survey years",mean of country means (each country = mean of its region-years),0.1
+"vacant doctor+nurse posts implied, 2024, all regions",3091000,posts,workforce + health_system,survey_year = 2024,"sum over regions of filled/(1-v)*v; filled = (doctors+nurses per 1,000) x population_thousands",
+"R1: icu_occupancy_pct mean, Pre-Pandemic",72.31,%,health_performance,pandemic_phase = Pre-Pandemic,unweighted mean of region-quarters,
+"R1: icu_occupancy_pct mean, Acute Pandemic",81.81,%,health_performance,pandemic_phase = Acute Pandemic,unweighted mean of region-quarters,
+"R1: icu_occupancy_pct mean, Recovery",76.28,%,health_performance,pandemic_phase = Recovery,unweighted mean of region-quarters,
+"R1: icu_occupancy_pct mean, Post-Pandemic",72.15,%,health_performance,pandemic_phase = Post-Pandemic,unweighted mean of region-quarters,
+"R1: ed_4hr_pct mean, Pre-Pandemic",81.09,%,health_performance,pandemic_phase = Pre-Pandemic,unweighted mean of region-quarters,
+"R1: ed_4hr_pct mean, Acute Pandemic",77.43,%,health_performance,pandemic_phase = Acute Pandemic,unweighted mean of region-quarters,
+"R1: ed_4hr_pct mean, Recovery",65.09,%,health_performance,pandemic_phase = Recovery,unweighted mean of region-quarters,
+"R1: ed_4hr_pct mean, Post-Pandemic",70.28,%,health_performance,pandemic_phase = Post-Pandemic,unweighted mean of region-quarters,
+"R1: respiratory_illness_pct mean, Pre-Pandemic",8.88,%,health_performance,pandemic_phase = Pre-Pandemic,unweighted mean of region-quarters,
+"R1: respiratory_illness_pct mean, Acute Pandemic",10.69,%,health_performance,pandemic_phase = Acute Pandemic,unweighted mean of region-quarters,
+"R1: respiratory_illness_pct mean, Recovery",9.38,%,health_performance,pandemic_phase = Recovery,unweighted mean of region-quarters,
+"R1: respiratory_illness_pct mean, Post-Pandemic",8.86,%,health_performance,pandemic_phase = Post-Pandemic,unweighted mean of region-quarters,
+"R1: excess_mortality_per_100k mean, Pre-Pandemic",0.08,per 100k per quarter,health_performance,pandemic_phase = Pre-Pandemic,unweighted mean of region-quarters,
+"R1: excess_mortality_per_100k mean, Acute Pandemic",22.5,per 100k per quarter,health_performance,pandemic_phase = Acute Pandemic,unweighted mean of region-quarters,
+"R1: excess_mortality_per_100k mean, Recovery",19.84,per 100k per quarter,health_performance,pandemic_phase = Recovery,unweighted mean of region-quarters,
+"R1: excess_mortality_per_100k mean, Post-Pandemic",10.32,per 100k per quarter,health_performance,pandemic_phase = Post-Pandemic,unweighted mean of region-quarters,
+"R1: ICU occupancy change Acute vs Pre, median country",9.8,points,health_performance,country means by phase,"Acute minus Pre-Pandemic, median of 32 countries",
+"R1: ICU occupancy change, largest rise",Egypt 19.9,points,health_performance,country means by phase,max over countries,
+"R1: ICU occupancy change, smallest rise",Australia 0.5,points,health_performance,country means by phase,min over countries,
+"R1: ED 4-hour share, lowest quarter",64.6 (2022 Q3),%,health_performance,"all regions, each quarter",min over quarters of the all-region mean,
+"R1: respiratory illness, peak quarter",11.2 (2021 Q1),%,health_performance,"all regions, each quarter",max over quarters of the all-region mean,
+"R1: respiratory illness, first quarter back within 2% of pre-pandemic mean",2023 Q1,,health_performance,pre-pandemic mean 8.88%,first quarter after the peak with all-region mean <= 1.02 x pre-pandemic mean,
+"R1: ED share, country that fell most (worst of Acute/Recovery vs Pre)",Rwanda -26.8,points,health_performance,country means by phase,min over countries,
+"R1: ED share, countries back at or above pre-pandemic level in Post-Pandemic phase",0,of 32 countries,health_performance,country means by phase,count post_vs_pre >= 0,
+"R1: ED share, closest to pre-pandemic level (Post minus Pre)",Kenya -6.6,points,health_performance,country means by phase,max over countries,
+R2: elective wait 2019 (all regions),9.0,weeks,health_performance,year = 2019,unweighted mean of region-quarters,
+R2: elective wait 2021 (all regions),17.0,weeks,health_performance,year = 2021,unweighted mean of region-quarters,
+"R2: elective wait change 2019 to 2021, median country",7.8,weeks,health_performance,"country means, 2021 minus 2019",median of 32,
+R2: countries within 2 weeks of the median change,13,of 32 countries,health_performance,"country means, 2021 minus 2019",count |change - median| <= 2 weeks,
+R2: largest 2019 to 2021 rise,France 21.6,weeks,health_performance,country means,max,
+R2: Sweden: first quarter from 2021 within 0.5 weeks of its 2019 mean,2022 Q3,,health_performance,country = Sweden; 2019 mean 8.9 weeks,"first quarter, 2021 onwards, with mean <= 2019 mean + 0.5",
+R2: Norway: first quarter from 2021 within 0.5 weeks of its 2019 mean,2023 Q2,,health_performance,country = Norway; 2019 mean 7.8 weeks,"first quarter, 2021 onwards, with mean <= 2019 mean + 0.5",
+R2: Denmark: first quarter from 2021 within 0.5 weeks of its 2019 mean,2023 Q2,,health_performance,country = Denmark; 2019 mean 8.8 weeks,"first quarter, 2021 onwards, with mean <= 2019 mean + 0.5",
+R2: Finland: first quarter from 2021 within 0.5 weeks of its 2019 mean,2022 Q3,,health_performance,country = Finland; 2019 mean 8.5 weeks,"first quarter, 2021 onwards, with mean <= 2019 mean + 0.5",
+R2: Germany: first quarter from 2021 within 0.5 weeks of its 2019 mean,2023 Q1,,health_performance,country = Germany; 2019 mean 8.8 weeks,"first quarter, 2021 onwards, with mean <= 2019 mean + 0.5",
+R2: elective wait 2019: UK vs EU-member mean,7.8 vs 8.9,weeks,health_performance,year = 2019; EU = 10 is_eu_member countries,unweighted mean of region-quarters,
+R2: elective wait 2021: UK vs EU-member mean,13.8 vs 19.2,weeks,health_performance,year = 2021; EU = 10 is_eu_member countries,unweighted mean of region-quarters,
+R2: elective wait 2024: UK vs EU-member mean,15.5 vs 11.5,weeks,health_performance,year = 2024; EU = 10 is_eu_member countries,unweighted mean of region-quarters,
+"R3: health spend per person, whole period: UK vs EU-member mean",4781 vs 5537,USD per person per year,health_performance,2018-2024; EU = 10 is_eu_member countries,unweighted mean of region-quarters,
+R3: health spend per person 2018: UK vs EU-member mean,4295 vs 4975,USD per person per year,health_performance,year = 2018,unweighted mean of region-quarters,
+R3: health spend per person 2021: UK vs EU-member mean,4773 vs 5519,USD per person per year,health_performance,year = 2021,unweighted mean of region-quarters,
+R3: health spend per person 2024: UK vs EU-member mean,5307 vs 6126,USD per person per year,health_performance,year = 2024,unweighted mean of region-quarters,
+"R3: UK rank for spend per person, whole period",15,of 32 countries,health_performance,2018-2024,rank of country means,
+"R3: corr(% change in spend, change in elective wait), Post vs Pre",0.03,Pearson r,health_performance,32 country means by phase,Pearson across 32 countries (replaces the plan's unverified figure),
+R4: vacancy rate 2018: UK vs EU-member mean,9.2 vs 6.3,%,workforce,survey_year = 2018,unweighted mean of regions,
+R4: vacancy rate 2022: UK vs EU-member mean,16.7 vs 9.7,%,workforce,survey_year = 2022,unweighted mean of regions,
+R4: vacancy rate 2024: UK vs EU-member mean,13.6 vs 7.2,%,workforce,survey_year = 2024,unweighted mean of regions,
+R4: burnout change 2022 to 2024: UK,-4.2,points,workforce,United Kingdom,"2024 minus 2022, mean of regions",
+R4: burnout change 2022 to 2024: other high-income countries,-8.8,points,workforce,18 high-income countries excluding the UK,"2024 minus 2022, mean of their regions",
+"R5: cardiovascular_prevalence_pct 2018 to 2024, African Region",2.59 to 3.43,% or per 100k,health_performance,who_region = African Region,unweighted mean of region-quarters by year,
+"R5: cardiovascular_prevalence_pct 2018 to 2024, Eastern Mediterranean Region",6.06 to 6.86,% or per 100k,health_performance,who_region = Eastern Mediterranean Region,unweighted mean of region-quarters by year,
+"R5: cardiovascular_prevalence_pct 2018 to 2024, European Region",10.32 to 11.21,% or per 100k,health_performance,who_region = European Region,unweighted mean of region-quarters by year,
+"R5: cardiovascular_prevalence_pct 2018 to 2024, Region of the Americas",8.2 to 9.1,% or per 100k,health_performance,who_region = Region of the Americas,unweighted mean of region-quarters by year,
+"R5: cardiovascular_prevalence_pct 2018 to 2024, South-East Asia Region",4.45 to 5.6,% or per 100k,health_performance,who_region = South-East Asia Region,unweighted mean of region-quarters by year,
+"R5: cardiovascular_prevalence_pct 2018 to 2024, Western Pacific Region",8.84 to 9.68,% or per 100k,health_performance,who_region = Western Pacific Region,unweighted mean of region-quarters by year,
+"R5: diabetes_prevalence_pct 2018 to 2024, African Region",4.44 to 5.18,% or per 100k,health_performance,who_region = African Region,unweighted mean of region-quarters by year,
+"R5: diabetes_prevalence_pct 2018 to 2024, Eastern Mediterranean Region",20.82 to 21.48,% or per 100k,health_performance,who_region = Eastern Mediterranean Region,unweighted mean of region-quarters by year,
+"R5: diabetes_prevalence_pct 2018 to 2024, European Region",6.16 to 6.85,% or per 100k,health_performance,who_region = European Region,unweighted mean of region-quarters by year,
+"R5: diabetes_prevalence_pct 2018 to 2024, Region of the Americas",10.51 to 11.18,% or per 100k,health_performance,who_region = Region of the Americas,unweighted mean of region-quarters by year,
+"R5: diabetes_prevalence_pct 2018 to 2024, South-East Asia Region",9.72 to 10.49,% or per 100k,health_performance,who_region = South-East Asia Region,unweighted mean of region-quarters by year,
+"R5: diabetes_prevalence_pct 2018 to 2024, Western Pacific Region",6.99 to 7.71,% or per 100k,health_performance,who_region = Western Pacific Region,unweighted mean of region-quarters by year,
+"R5: cancer_incidence_per_100k 2018 to 2024, High income",664.93 to 688.49,% or per 100k,health_performance,income_group = High income,unweighted mean of region-quarters by year,
+"R5: cancer_incidence_per_100k 2018 to 2024, Low income",77.14 to 68.45,% or per 100k,health_performance,income_group = Low income,unweighted mean of region-quarters by year,
+"R5: cancer_incidence_per_100k 2018 to 2024, Lower middle income",86.26 to 89.94,% or per 100k,health_performance,income_group = Lower middle income,unweighted mean of region-quarters by year,
+"R5: cancer_incidence_per_100k 2018 to 2024, Upper middle income",239.02 to 254.26,% or per 100k,health_performance,income_group = Upper middle income,unweighted mean of region-quarters by year,
+"R5: 30-day readmission, Pre-Pandemic",13.27,%,health_performance,pandemic_phase = Pre-Pandemic,unweighted mean of region-quarters,
+"R5: 30-day readmission, Acute Pandemic",13.19,%,health_performance,pandemic_phase = Acute Pandemic,unweighted mean of region-quarters,
+"R5: 30-day readmission, Recovery",13.25,%,health_performance,pandemic_phase = Recovery,unweighted mean of region-quarters,
+"R5: 30-day readmission, Post-Pandemic",13.25,%,health_performance,pandemic_phase = Post-Pandemic,unweighted mean of region-quarters,

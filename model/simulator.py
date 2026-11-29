@@ -26,9 +26,9 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-from load_data import ROOT
+from load_data import PROCESSED_DIR
 
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 SEED = 2026
 N_BOOT = 1000
 STEPS = [x / 2 for x in range(11)]

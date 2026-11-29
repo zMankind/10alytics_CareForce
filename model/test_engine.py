@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from load_data import ROOT
+from load_data import PROCESSED_DIR, ROOT
 
-OUT = ROOT / "outputs"
+OUT = PROCESSED_DIR
 SIM_COLUMNS = {"ai_tool_adoption_pct", "admin_time_pct", "turnover_rate_pct", "sickness_absence_pct",
                "agency_spend_share_pct", "overtime_hours_per_fte_month", "avg_doctor_salary_usd",
                "avg_nurse_salary_usd", "recruit_cost_per_doctor_usd", "recruit_cost_per_nurse_usd",

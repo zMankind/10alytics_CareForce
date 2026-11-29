@@ -21,10 +21,10 @@ def step(name, fn):
 
 
 def main():
-    step("1. data audit -> docs/headline_numbers.csv", lambda: runpy.run_path(str(ROOT / "notebooks" / "01_data_audit.py"), run_name="__main__"))
+    step("1. data audit -> data/processed/headline_numbers.csv", lambda: runpy.run_path(str(ROOT / "notebooks" / "01_data_audit.py"), run_name="__main__"))
     report = ROOT / "notebooks" / "02_report_analysis.py"
     if report.exists():  # report numbers are appended to headline_numbers.csv before export
-        step("2. report analysis -> outputs/figures, headline_numbers.csv", lambda: runpy.run_path(str(report), run_name="__main__"))
+        step("2. report analysis -> docs/figures, headline_numbers.csv", lambda: runpy.run_path(str(report), run_name="__main__"))
 
     import export
     import features

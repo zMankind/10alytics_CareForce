@@ -26,7 +26,7 @@ body{padding-bottom:56px}
 .axislabel{font-size:13px}
 .nav a:first-child{color:#637176;border-color:transparent}
 .nav a.active{color:var(--teal);border-color:var(--teal)}
-.twin{display:grid;grid-template-columns:1fr;gap:4px}.svgchart{height:auto}
+.chart-pair{display:grid;grid-template-columns:1fr;gap:4px}.svgchart{height:auto}
 .minihead{color:#5f6f73;font-weight:700;margin-top:10px}
 .chartfoot{color:#5f6f73;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);line-height:1.5}
 .sim-foot{color:#775d20}
@@ -50,7 +50,7 @@ body{padding-bottom:56px}
 .fixedbar a{color:#d8ef8b;font-weight:700;margin-left:6px}
 #overview,#workforce,#planner,#recruitment,#limits{scroll-margin-top:12px}
 @media(max-width:900px){.limitsgrid{grid-template-columns:1fr}}
-@media(max-width:600px){.twin{grid-template-columns:1fr}.barrow{grid-template-columns:minmax(90px,120px) 1fr 50px;font-size:13px}.fixedbar{font-size:13px;padding:8px 10px}}
+@media(max-width:600px){.chart-pair{grid-template-columns:1fr}.barrow{grid-template-columns:minmax(90px,120px) 1fr 50px;font-size:13px}.fixedbar{font-size:13px;padding:8px 10px}}
 @media print{.fixedbar,.nav,.iconbtn{display:none}body{padding-bottom:0}}
 .workforcegrid{align-items:start}
 @media(max-width:760px){.kpi-label{white-space:normal;align-items:flex-start}.kpi-label .dot{margin-top:6px;flex:none}}@media(max-width:600px){.axislabel{font-size:19px}}
