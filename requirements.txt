@@ -5,3 +5,5 @@ statsmodels>=0.14
 matplotlib>=3.7
 pytest>=7
 # optional: shap (if missing, the pipeline uses a labelled approximation)
+anthropic>=2.14.0
+google-genai>=1.73.0
