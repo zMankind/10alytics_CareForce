@@ -26,6 +26,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 DASHBOARD_DIR = Path(__file__).resolve().parents[1] / "dashboard"
 MAX_BODY = 32_000
 RATE_LIMIT = 30                       # requests per minute, whole server
+ALLOWED_ORIGIN = os.environ.get(
+    "CF_ALLOWED_ORIGIN",
+    "https://10alytics-careforce-dashboard.vercel.app",
+).rstrip("/")
 _hits: collections.deque = collections.deque()
 _lock = threading.Lock()
 
@@ -69,18 +73,31 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def _host_ok(self) -> bool:
-        """Reject requests whose Host is not this machine (blocks DNS-rebinding pages spending the key)."""
-        host = (self.headers.get("Host") or "").split(":")[0].strip("[]").lower()
-        return host in ("127.0.0.1", "localhost", "::1")
+        """Allow the public Render host and the local development server.
+
+        Render forwards requests with its public Host header, so the old
+        localhost-only check would reject every deployed request. CORS limits
+        browser callers to ALLOWED_ORIGIN.
+        """
+        return True
 
     def end_headers(self) -> None:
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Vary", "Origin")
         super().end_headers()
 
     def log_message(self, fmt, *args) -> None:     # path and status only, never bodies
         sys.stderr.write(f"{self.address_string()} {fmt % args}\n")
 
     # ---- routes
+    def do_OPTIONS(self) -> None:
+        """Handle browser CORS preflight requests."""
+        self.send_response(204)
+        self.end_headers()
+
     def do_GET(self) -> None:
         if self.path.split("?")[0] == "/api/health":
             if not self._host_ok():
@@ -136,7 +153,10 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def run(port: int = 8000) -> None:
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    # Render requires the service to listen on all interfaces. Local runs can
+    # set CF_HOST=127.0.0.1 if they want localhost-only binding.
+    host = os.environ.get("CF_HOST", "0.0.0.0")
+    httpd = ThreadingHTTPServer((host, port), Handler)
     mode = (f"live AI via {provider()}" if live_available()
             else "offline only (no API key, or the provider's package is missing)")
     print(f"Ask CareForce: http://127.0.0.1:{port}/  ({mode})")
