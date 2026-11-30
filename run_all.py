@@ -1,4 +1,4 @@
-"""Rebuild everything: audit -> panel -> strain -> recruitment -> simulator -> models -> export -> report charts.
+"""Rebuild everything: audit -> panel -> strain -> recruitment -> simulator -> models -> export -> Ask CareForce answers.
 
 Run from the project root:  python run_all.py
 Stops on the first error. Seed 2026 throughout.
@@ -40,6 +40,10 @@ def main():
     summary, folds, gate, expl = step("7. models + validation + explainability", lambda: models.main(panel))
     step("8. export", lambda: export.write(export.build(panel, s_regions, s_country, s_meta, summary, gate, expl,
                                                        sim, slopes, slope_rows, flags, rec_meta)))
+    offline = ROOT / "agent" / "build_offline.py"
+    if offline.exists():  # Ask CareForce preset answers refresh whenever the data does
+        step("9. Ask CareForce offline answers -> dashboard/ask_offline.js",
+             lambda: runpy.run_path(str(offline), run_name="__main__"))
     print("\nAll steps finished.")
 
 

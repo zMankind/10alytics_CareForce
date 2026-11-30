@@ -1,0 +1,125 @@
+/* Ask CareForce as a floating iPhone-style chat (bezel, Dynamic Island, status bar, message bubbles,
+   home indicator), in the CareForce palette: forest green, mint, mustard gold. Docked top right. */
+.cfp {
+  --forest: #3e5a55; --gold: #d6a72f; --mint: #e5eeeb; --bubble: #e9efed; --ink: #22302d;
+  position: fixed; top: 96px; right: 26px; z-index: 900;
+  width: 312px; height: min(640px, calc(100vh - 140px)); min-height: 440px;
+  padding: 10px; border-radius: 52px; background: #111314;
+  box-shadow: 0 0 0 2px #3a3d40, 0 0 0 4px #1a1c1e, 0 30px 60px rgba(20, 40, 36, .38), 0 8px 18px rgba(20, 40, 36, .2);
+  font: 13.5px/1.42 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif; color: var(--ink);
+}
+.cfp[hidden] { display: none; }
+.cfp-pop { animation: cfp-pop .38s cubic-bezier(.2, .9, .25, 1.15); }
+@keyframes cfp-pop { from { transform: translateY(-18px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.cfp.is-dragging { cursor: grabbing; opacity: .96; user-select: none; }
+
+/* hardware buttons */
+.cfp-btn-side { position: absolute; width: 4px; background: #2b2e31; border-radius: 2px; }
+.cfp-btn-side.left1 { left: -5px; top: 120px; height: 34px; }
+.cfp-btn-side.left2 { left: -5px; top: 166px; height: 54px; }
+.cfp-btn-side.right { right: -5px; top: 150px; height: 74px; }
+
+/* screen */
+.cfp-screen { position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 43px; background: linear-gradient(180deg, #f6f9f8 0%, #eef3f1 100%); }
+
+.cfp-statusbar { position: relative; flex: 0 0 auto; height: 44px; display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 24px 0 30px; font-weight: 650; font-size: 14px; color: #111; cursor: grab; touch-action: none; }
+.cfp-island { position: absolute; left: 50%; top: 10px; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: #000; }
+.cfp-sysicons { display: flex; align-items: center; gap: 5px; color: #111; }
+.cfp-signal { width: 17px; height: 11px; fill: currentColor; }
+.cfp-wifi { width: 15px; height: 11px; fill: currentColor; }
+.cfp-battery { width: 25px; height: 12px; fill: currentColor; }
+
+/* chat header */
+.cfp-header { flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 2px 12px 9px;
+  border-bottom: 1px solid #dfe7e4; background: rgba(246, 249, 248, .92); cursor: grab; touch-action: none; }
+.cfp-back, .cfp-clear { border: 0; background: none; color: var(--forest); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 2px; justify-self: start; }
+.cfp-back span { font-size: 24px; line-height: 0; vertical-align: -3px; margin-right: 2px; color: var(--gold); }
+.cfp-clear { justify-self: end; font-size: 13px; }
+.cfp-clear[hidden] { display: none; }
+.cfp-contact { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.cfp-contact strong { font-size: 12.5px; font-weight: 650; }
+.cfp-contact small { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: #6c7f7a; }
+.cfp-avatar { width: 38px; height: 38px; border-radius: 50%; padding: 2px; border: 1.5px solid var(--gold); display: grid; place-items: center; background: #fff; }
+.cfp-avatar img { width: 100%; height: 100%; border-radius: 50%; }
+.cfp-avatar.small { width: 26px; height: 26px; border-width: 1.5px; }
+.cfp-presence { width: 7px; height: 7px; border-radius: 50%; }
+.cfp-presence.live { background: #34c759; }
+.cfp-presence.offline { background: var(--gold); }
+
+/* messages */
+.cfp-thread { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 11px 8px; overflow-wrap: anywhere; scrollbar-width: thin; }
+.cfp-row { display: flex; margin: 0 0 7px; }
+.cfp-row.you { justify-content: flex-end; }
+.cfp-row[hidden] { display: none; }
+.cfp-bubble { max-width: 84%; padding: 8px 12px; border-radius: 19px; position: relative; }
+.cfp-bubble.you { background: var(--forest); color: #fff; border-bottom-right-radius: 5px; }
+.cfp-bubble.bot { background: #fff; color: var(--ink); border-bottom-left-radius: 5px; box-shadow: 0 1px 2px rgba(30, 60, 55, .08); max-width: 90%; }
+.cfp-text { margin: 0 0 4px; }
+.cfp-bubble p:last-child { margin-bottom: 0; }
+.cfp-note { margin: 0 0 5px; color: #6c7f7a; font-size: 11.5px; }
+.cfp-note.center { text-align: center; margin: 12px 0 7px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.cfp-note.err { margin: 0 14px 4px; font-size: 11px; color: #b44a2e; }
+.cfp-note.err:empty { display: none; }
+.cfp-chips { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; margin: 2px 0 6px; }
+.cfp-bubble .cfp-chips { align-items: stretch; }
+.cfp-chip { font: inherit; font-size: 12.5px; text-align: right; cursor: pointer; max-width: 88%; padding: 6px 12px; border-radius: 16px;
+  border: 1.5px solid var(--gold); background: #fffaf0; color: #7a5a10; }
+.cfp-bubble .cfp-chip { max-width: 100%; text-align: left; }
+.cfp-chip:hover:not(:disabled) { background: var(--gold); color: #fff; }
+.cfp-chip:disabled { opacity: .55; cursor: default; }
+.cfp-links { display: flex; flex-direction: column; gap: 1px; margin: 4px 0 3px; }
+.cfp-links a { color: var(--forest); font-weight: 650; font-size: 12.5px; text-decoration: none; }
+.cfp-links a:hover { text-decoration: underline; }
+.cfp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 0; font-size: 10px; color: #8a9a96; }
+.cfp-badge { font-size: 9.5px; padding: 0 6px; border-radius: 99px; border: 1px solid #c9d4d1; color: #6c7f7a; }
+.cfp-badge.sim { border-color: #e2a07a; color: #b5582c; }
+.cfp-trace { margin-top: 4px; font-size: 10.5px; color: #6c7f7a; }
+.cfp-trace summary { cursor: pointer; }
+.cfp-trace ol { padding-left: 15px; margin: 3px 0 0; }
+.cfp-trace code { font-size: 10px; color: #33423f; white-space: normal; }
+.cfp-tablewrap { overflow-x: auto; margin: 2px 0 4px; }
+.cfp-table { border-collapse: collapse; font-size: 10.5px; width: 100%; }
+.cfp-table td { border-bottom: 1px solid #edf1ef; padding: 2px 4px; }
+
+/* typing dots */
+.cfp-typing { align-items: center; gap: 6px; }
+.cfp-bubble.dots { display: flex; gap: 4px; padding: 11px 13px; }
+.cfp-bubble.dots i { width: 7px; height: 7px; border-radius: 50%; background: #9fb0ab; animation: cfp-blink 1.2s infinite; }
+.cfp-bubble.dots i:nth-child(2) { animation-delay: .2s; }
+.cfp-bubble.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes cfp-blink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+.cfp-typing-note { font-size: 10.5px; color: #8a9a96; }
+
+/* composer */
+.cfp-dock { flex: 0 0 auto; padding: 6px 10px 18px; background: rgba(246, 249, 248, .96); border-top: 1px solid #dfe7e4; position: relative; }
+.cfp-context { margin: 0 4px 5px; font-size: 10.5px; color: #8a9a96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfp-context span:last-child { color: var(--forest); font-weight: 600; }
+.cfp-field { display: flex; align-items: flex-end; gap: 6px; background: #fff; border: 1px solid #d3ddda; border-radius: 22px; padding: 4px 4px 4px 13px; }
+.cfp-field textarea { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: transparent; font: inherit; font-size: 14px;
+  line-height: 1.35; padding: 6px 0; max-height: 88px; color: var(--ink); }
+.cfp-send { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--gold); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.cfp-send:disabled { background: #cfd8d5; cursor: default; }
+.cfp-arrow { width: 17px; height: 17px; }
+.cfp-home { position: absolute; left: 50%; bottom: 6px; width: 118px; height: 5px; margin-left: -59px; border-radius: 3px; background: #111; }
+.cfp-back:focus-visible, .cfp-clear:focus-visible, .cfp-chip:focus-visible, .cfp-send:focus-visible, .cfp-launcher:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* launcher pill (Dynamic Island style) shown when the phone is hidden */
+.cfp-launcher { position: fixed; top: 96px; right: 26px; z-index: 900; display: flex; align-items: center; gap: 9px;
+  padding: 6px 16px 6px 6px; border: 0; border-radius: 99px; background: #111314; color: #fff; cursor: pointer;
+  font: 650 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, sans-serif; box-shadow: 0 10px 24px rgba(20, 40, 36, .3); }
+.cfp-launcher[hidden] { display: none; }
+.cfp-launcher:hover { transform: translateY(-1px); }
+.cfp-dot { width: 8px; height: 8px; border-radius: 50%; background: #34c759; }
+.cfp-launcher.has-new .cfp-dot { background: var(--gold, #d6a72f); box-shadow: 0 0 0 4px rgba(214, 167, 47, .3); animation: cfp-ping 1.2s infinite; }
+@keyframes cfp-ping { 50% { box-shadow: 0 0 0 7px rgba(214, 167, 47, 0); } }
+
+@media (max-width: 700px) {
+  .cfp { top: auto; bottom: 74px; left: 8px !important; right: 8px; width: auto; height: min(72vh, 600px); border-radius: 40px; padding: 7px; }
+  .cfp-screen { border-radius: 34px; }
+  .cfp-btn-side { display: none; }
+  .cfp-launcher { top: auto; bottom: 80px; right: 12px; }
+}
+@media print { .cfp, .cfp-launcher { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .cfp-pop, .cfp-bubble.dots i, .cfp-launcher.has-new .cfp-dot { animation: none; } }

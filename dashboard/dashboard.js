@@ -33,6 +33,7 @@
   const regionById = new Map(CF.regions.map((r) => [String(r.system_id), r]));
   const flagById = new Map(CF.recruitment_flags.map((f) => [String(f.country_id), f]));
   const state = { country: 'all', year: LATEST, region: null };
+  window.CF_STATE = state; // read by ask.js (Ask CareForce panel)
 
   // ---------- controls ----------
   $('#year').innerHTML = YEARS.map((y) => `<option value="${y}" ${y === LATEST ? 'selected' : ''}>${y}</option>`).join('');
@@ -370,6 +371,9 @@
   }, { rootMargin: '-40% 0px -55% 0px' });
   links.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
 
-  function renderAll() { renderKpis(); renderOverview(); renderCountries(); renderRegions(); renderSim(); renderRecruitment(); }
+  function renderAll() {
+    renderKpis(); renderOverview(); renderCountries(); renderRegions(); renderSim(); renderRecruitment();
+    document.dispatchEvent(new Event('cf:state')); // keeps the Ask CareForce context line in sync
+  }
   renderBanner(); renderModel(); renderLimits(); renderAll();
 })();
