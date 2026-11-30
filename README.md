@@ -41,7 +41,9 @@ Every number above, in the dashboard and in the docs is traceable to [`data/proc
 
 ## Quick start
 
-**View the dashboard:** open [`dashboard/index.html`](dashboard/index.html) in a browser. It works straight from the file system. Shareable views: `dashboard/index.html?country=GBR&year=2022`.
+**View the dashboard:** open [`dashboard/index.html`](dashboard/index.html) in a browser. It works straight from the file system. Each sidebar tab is its own page (`index.html` overview, `countries.html`, `regions.html`, `simulator.html`, `recruitment.html`, `brief.html`, `model.html`, `limits.html`); the selected country, year, region and slider travel in the URL, e.g. `dashboard/regions.html?country=GBR&year=2022`.
+
+**Editing pages:** change [`dashboard/src/dashboard.html`](dashboard/src/dashboard.html) (shared layout plus every section), then run `python dashboard/build_pages.py` to regenerate the pages.
 
 **Rebuild everything from the raw data** (about 3 minutes, seed 2026):
 
@@ -58,11 +60,11 @@ python -m pytest model/ agent/   # engine tests + Ask CareForce tests (no API ke
 
 ## Ask CareForce (AI assistant on the homepage)
 
-**Ask CareForce** is a floating iPhone-style chat docked at the top right of the dashboard (drag it by the top of the phone; "‹ Dashboard" hides it to a pill; the sidebar link or the gold button reopens it). It is an AI agent that answers plain-English questions about the dashboard and the whole dataset. The language model never makes up a number: it chooses from 13 read-only lookups (strain, trends, rankings, the vacancy slider, recruitment flags, the model card, the 96 headline figures, any figure from the raw official and simulated tables, correlations, and checked arithmetic). A guard blocks any answer containing a number no lookup returned, or causal wording, and the model gets one retry before the answer is replaced by a table of the numbers found. Every answer shows "How I got this", the list of lookups it ran.
+**Ask CareForce** is a chat panel opened from the "Ask CareForce" button in the bottom-right corner of every page (✕ or Esc closes it; drag it by its header). It is an AI agent that answers plain-English questions about the dashboard and the whole dataset. The language model never makes up a number: it chooses from 13 read-only lookups (strain, trends, rankings, the vacancy slider, recruitment flags, the model card, the 96 headline figures, any figure from the raw official and simulated tables, correlations, and checked arithmetic). A guard blocks any answer containing a number no lookup returned, or causal wording, and the model gets one retry before the answer is replaced by a table of the numbers found.
 
 ```bash
 pip install -r agent/requirements.txt
-export GEMINI_API_KEY=...        # or ANTHROPIC_API_KEY=... for Claude (claude-opus-5-5). Never commit it.
+# put GEMINI_API_KEY=... in .env at the repo root (gitignored; shell env vars are ignored)
 python agent/server.py           # http://127.0.0.1:8000/  dashboard + live AI
 ```
 
@@ -93,7 +95,7 @@ careforce/
 │   ├── 01_data_audit.py     integrity checks + headline numbers
 │   └── 02_report_analysis.py  charts for the five analysis areas of the brief
 ├── agent/                   Ask CareForce: tools, guard, agent loop, local server, offline answers, tests
-├── dashboard/               static site: index.html, dashboard.js/css, theme.css, model_outputs.js, ask.js/css, selftest.html
+├── dashboard/               static site: one page per tab (built by build_pages.py from src/), dashboard.js/css, theme.css, model_outputs.js, ask.js/css, selftest.html
 └── docs/
     ├── ONE_PAGE_BRIEF.md    problem, evidence, users, scope
     ├── CHALLENGE_BRIEF.docx official hackathon brief

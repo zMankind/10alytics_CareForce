@@ -16,3 +16,6 @@ __MACOSX/
 *.log
 *.zip
 .env
+
+# Team planning notes (not part of the submission)
+CareForce Twin Plan from Start to Submission.md

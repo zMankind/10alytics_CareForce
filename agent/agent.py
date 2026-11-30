@@ -2,10 +2,8 @@
 
     python agent/agent.py "How many posts would Kenya need to fill to cut vacancies by 2 points?"
 
-Provider: CF_PROVIDER = "gemini" or "claude". Unset: Gemini if a Gemini key is set and no Claude key,
-Claude if only a Claude key is set.
-  - Gemini: the google-genai package and GEMINI_API_KEY (or GOOGLE_API_KEY). Model: CF_GEMINI_MODEL.
-  - Claude: the anthropic package and ANTHROPIC_API_KEY (or `ant auth login`).
+Provider: Gemini only. The key is read ONLY from GEMINI_API_KEY in the .env file at the repo root
+(never from shell environment variables). Needs the google-genai package. Model: CF_GEMINI_MODEL.
 """
 from __future__ import annotations
 
@@ -68,8 +66,32 @@ ANCHORS = {
 }
 
 
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
+
+
+def _read_env_file(path: Path = ENV_FILE) -> dict:
+    """Parse KEY=VALUE lines from the .env file (comments, blank lines and `export ` prefixes allowed)."""
+    out: dict = {}
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return out
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip().removeprefix("export ").strip()
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+            v = v[1:-1]
+        out[k] = v
+    return out
+
+
 def gemini_key() -> str | None:
-    return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    """GEMINI_API_KEY from the .env file only; os.environ is deliberately ignored."""
+    return _read_env_file().get("GEMINI_API_KEY") or None
 
 
 def claude_key() -> str | None:
@@ -77,14 +99,7 @@ def claude_key() -> str | None:
 
 
 def provider() -> str:
-    """'gemini' or 'claude': CF_PROVIDER if set, else whichever provider has a key (Gemini on a tie)."""
-    p = os.environ.get("CF_PROVIDER", "").strip().lower()
-    if p in ("gemini", "google"):
-        return "gemini"
-    if p in ("claude", "anthropic"):
-        return "claude"
-    if claude_key() and not gemini_key():
-        return "claude"
+    """Always 'gemini': the live agent uses only the Gemini API."""
     return "gemini"
 
 

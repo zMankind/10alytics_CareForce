@@ -7,7 +7,7 @@ GET  /             the dashboard folder (static files)
 GET  /api/health   {"ok": true, "live": <credential present>}
 POST /api/ask      {"question", "history", "context"} -> answer, trace, sources, links, ...
 
-Provider: Gemini (GEMINI_API_KEY) or Claude (ANTHROPIC_API_KEY); see agent.py for CF_PROVIDER.
+Provider: Gemini only; GEMINI_API_KEY is read from the .env file at the repo root (see agent.py).
 The API key stays in this process's environment; nothing under dashboard/ ever sees it.
 Questions are not stored or logged.
 """
@@ -87,6 +87,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Vary", "Origin")
+        if "Cache-Control" not in "".join(h.decode("latin-1") for h in getattr(self, "_headers_buffer", [])):
+            self.send_header("Cache-Control", "no-cache")   # always revalidate, so edited dashboard files show at once
         super().end_headers()
 
     def log_message(self, fmt, *args) -> None:     # path and status only, never bodies

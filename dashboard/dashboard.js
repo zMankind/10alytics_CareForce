@@ -11,7 +11,9 @@
   }
 
   // ---------- helpers ----------
-  const $ = (s) => document.querySelector(s);
+  // Each tab is its own page with only its own section, so an element from another page is missing here:
+  // $ then returns a detached stand-in, and that page's render writes to nothing.
+  const $ = (s) => document.querySelector(s) || document.createElement('div');
   const fmt = (x, d = 1) => (Number.isFinite(x) ? x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
   const signed = (x, d = 1) => (Number.isFinite(x) ? (x > 0 ? '+' : x < 0 ? '−' : '±') + fmt(Math.abs(x), d) : '—');
   const int = (x) => (Number.isFinite(x) ? Math.round(x).toLocaleString('en-US') : '—');
@@ -32,7 +34,8 @@
   const countryById = new Map(CF.countries.map((c) => [String(c.country_id), c]));
   const regionById = new Map(CF.regions.map((r) => [String(r.system_id), r]));
   const flagById = new Map(CF.recruitment_flags.map((f) => [String(f.country_id), f]));
-  const state = { country: 'all', year: LATEST, region: null };
+  const D_STEPS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+  const state = { country: 'all', year: LATEST, region: null, d: 3 };
   window.CF_STATE = state; // read by ask.js (Ask CareForce panel)
 
   // ---------- controls ----------
@@ -47,7 +50,8 @@
     const r = regionById.get(params.get('region'));
     state.country = String(r.country_id); state.region = String(r.system_id);
   }
-  if (params.get('d') !== null && [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].includes(Number(params.get('d')))) $('#dSlider').value = params.get('d');
+  if (params.get('d') !== null && D_STEPS.includes(Number(params.get('d')))) state.d = Number(params.get('d'));
+  $('#dSlider').value = String(state.d);
   $('#country').value = state.country; $('#year').value = String(state.year);
   const isAll = () => state.country === 'all';
   const C = () => countryById.get(state.country);
@@ -251,7 +255,7 @@
       `<div class="bandfoot">Range ${signed(lo, 2)} to ${signed(hi, 2)}${unit}. ${esc(sim.band_meaning)}${zero ? ' <strong>The range includes zero: no clear association.</strong>' : ''}</div></div>`;
   }
   function renderSim() {
-    const d = Number($('#dSlider').value);
+    const d = state.d;
     const rows = simRows(d), ch = changes(rows, d);
     const vacant = rows.reduce((a, x) => a + x.s.vacant_now, 0);
     const funded = rows.reduce((a, x) => a + x.s.vacant_now / (x.s.v_now / 100), 0);
@@ -359,17 +363,51 @@
   function selectCountry(id, scroll) {
     state.country = String(id); state.region = null; $('#country').value = state.country;
     renderAll();
-    if (scroll && !isAll()) $('#regions').scrollIntoView({ behavior: 'smooth' });
+    if (scroll && !isAll()) location.href = pageUrl('regions.html');
   }
   $('#country').addEventListener('change', () => selectCountry($('#country').value, false));
   $('#year').addEventListener('change', () => { state.year = Number($('#year').value); renderAll(); });
-  $('#dSlider').addEventListener('input', renderSim);
+  $('#dSlider').addEventListener('input', () => { state.d = Number($('#dSlider').value); renderSim(); document.dispatchEvent(new Event('cf:state')); });
 
-  const links = [...document.querySelectorAll('.nav a')];
-  const io = new IntersectionObserver((entries) => {
-    for (const en of entries) if (en.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${en.target.id}`));
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  links.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+  // ---------- pages: each tab is its own HTML file; the selection travels in the URL ----------
+  const PAGE_FILES = { overview: 'index.html', countries: 'countries.html', regions: 'regions.html', simulator: 'simulator.html',
+    recruitment: 'recruitment.html', brief: 'brief.html', model: 'model.html', limits: 'limits.html' };
+  const FILES = new Set(Object.values(PAGE_FILES));
+  function stateQuery() {
+    const q = new URLSearchParams();
+    if (state.region) q.set('region', state.region);
+    else if (!isAll()) q.set('country', C().iso3);
+    if (state.year !== LATEST) q.set('year', state.year);
+    if (state.d !== 3) q.set('d', state.d);
+    const s = q.toString();
+    return s ? `?${s}` : '';
+  }
+  const pageUrl = (file) => file + stateQuery();
+  // Old one-page links (index.html#regions, or #simulator inside an Ask answer) open the matching page.
+  const legacy = PAGE_FILES[location.hash.slice(1)];
+  if (legacy && legacy !== 'index.html' && document.body.dataset.page === 'overview') {
+    location.replace(legacy + location.search);
+    return;
+  }
+  // Every link to a dashboard page keeps the current country, year, region and slider.
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a || a.target || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) return;
+    const raw = a.getAttribute('href');
+    let file = null;
+    if (raw.startsWith('#')) file = PAGE_FILES[raw.slice(1)] || null;
+    else {
+      const u = new URL(raw, location.href);
+      const name = u.pathname.split('/').pop() || 'index.html';
+      if (u.origin === location.origin && FILES.has(name)) {
+        file = (u.hash && PAGE_FILES[u.hash.slice(1)]) || name;
+        if (u.search) { ev.preventDefault(); location.href = file + u.search; return; }   // the link names its own selection
+      }
+    }
+    if (!file) return;
+    ev.preventDefault();
+    location.href = pageUrl(file);
+  });
 
   function renderAll() {
     renderKpis(); renderOverview(); renderCountries(); renderRegions(); renderSim(); renderRecruitment();

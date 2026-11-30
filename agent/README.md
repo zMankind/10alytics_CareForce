@@ -1,6 +1,6 @@
 # Ask CareForce
 
-The AI assistant on the CareForce dashboard homepage: a floating iPhone-style chat docked top right (drag it; "‹ Dashboard" hides it; the sidebar link or gold button reopens it). A language model (Gemini by default when `GEMINI_API_KEY` is set, or Claude `claude-opus-5-5` with `ANTHROPIC_API_KEY`) picks lookups, runs them against the CareForce data, and writes a short plain-English answer. Every number comes from a lookup. A guard blocks any answer with a number no lookup returned, or with causal wording. Without the server or a key, the panel answers 12 preset questions offline.
+The AI assistant on the CareForce dashboard homepage: a chat panel opened from the "Ask CareForce" button in the bottom-right corner (✕ or Esc closes it; drag it by its header). A Gemini model (key read only from `GEMINI_API_KEY` in the repo-root `.env` file) picks lookups, runs them against the CareForce data, and writes a short plain-English answer. Every number comes from a lookup. A guard blocks any answer with a number no lookup returned, or with causal wording. Without the server or a key, the panel answers 12 preset questions offline.
 
 ## Run it
 

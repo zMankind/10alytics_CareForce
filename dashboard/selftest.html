@@ -29,18 +29,21 @@
 
   // Render checks: every country loads with numbers in the KPIs and its regions listed.
   const frame = document.getElementById('frame');
-  const load = (q) => new Promise((res) => { frame.onload = () => setTimeout(res, 50); frame.src = 'index.html' + q; });
+  // Each tab is its own page: KPIs on index.html, regions on regions.html, the brief on brief.html.
+  const load = (q, page = 'index.html') => new Promise((res) => { frame.onload = () => setTimeout(res, 50); frame.src = page + q; });
   for (const c of [{ iso3: '', name: 'All countries', country_id: null }, ...CF.countries]) {
-    await load(c.iso3 ? `?country=${c.iso3}` : '');
-    const d = frame.contentDocument;
-    const kpis = d.querySelector('#kpis').textContent;
-    const nReg = d.querySelectorAll('#regionList button[data-region]').length;
+    const q = c.iso3 ? `?country=${c.iso3}` : '';
+    await load(q);
+    const kpis = frame.contentDocument.querySelector('#kpis').textContent;
+    await load(q, 'regions.html');
+    const nReg = frame.contentDocument.querySelectorAll('#regionList button[data-region]').length;
     const expected = c.country_id ? CF.regions.filter((r) => r.country_id === c.country_id).length : 0;
-    const brief = d.querySelector('#briefText').textContent;
+    await load(q, 'brief.html');
+    const brief = frame.contentDocument.querySelector('#briefText').textContent;
     check(`renders: ${c.name}`, !kpis.includes('—') && nReg === expected && brief.length > 50 && !brief.includes('NaN'), `${nReg}/${expected} regions`);
   }
   // A region link renders its detail.
-  await load(`?region=${top5[0].system_id}`);
+  await load(`?region=${top5[0].system_id}`, 'regions.html');
   check('region link renders detail', frame.contentDocument.querySelector('#regionDetail').textContent.includes(top5[0].name));
 
   const failed = results.filter((x) => !x).length;

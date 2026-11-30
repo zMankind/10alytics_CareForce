@@ -68,30 +68,13 @@
     var c = s.country && s.country !== "all" ? find(data().countries, "country_id", s.country) : null;
     var r = s.region ? find(data().regions, "system_id", s.region) : null;
     var slider = document.getElementById("dSlider");
-    var value = slider ? Number(slider.value) : null;
+    var value = slider ? Number(slider.value) : (s.d != null ? Number(s.d) : null);
     return {
       country: c ? c.iso3 : null, countryName: c ? c.name : null,
       region: r ? r.code : null, regionName: r ? r.name : null,
       year: Number(s.year) || (data().meta && data().meta.latest_year) || 2024,
       slider: value !== null && isFinite(value) ? value : null
     };
-  }
-
-  function updateContext() {
-    var c = getContext();
-    var parts = [c.regionName || c.countryName || "All countries", String(c.year)];
-    if (c.slider !== null) parts.push("slider " + c.slider.toFixed(1));
-    ui.context.textContent = parts.join(" · ");
-  }
-
-  function watchContext() {
-    ["country", "year"].forEach(function (id) {
-      var node = document.getElementById(id);
-      if (node) node.addEventListener("change", function () { setTimeout(updateContext, 0); });
-    });
-    var slider = document.getElementById("dSlider");
-    if (slider) slider.addEventListener("input", updateContext);
-    document.addEventListener("cf:state", updateContext);   // dashboard.js dispatches this on every render
   }
 
   /* ---------- mode ---------- */
@@ -281,11 +264,6 @@
 
   /* ---------- rendering ---------- */
 
-  function argText(args) {
-    if (!args || typeof args !== "object") return String(args || "");
-    return Object.keys(args).map(function (k) { return k + "=" + JSON.stringify(args[k]); }).join(", ");
-  }
-
   function render(box, d, opts) {
     clear(box);
     if (opts.note) box.appendChild(h("p", { className: "cfp-note", text: opts.note }));
@@ -312,16 +290,6 @@
     if (d.simulated) badges.push(h("span", { className: "cfp-badge sim", text: "Simulated assumption" }));
     if (opts.offline) badges.push(h("span", { className: "cfp-badge", text: "Precomputed" }));
     box.appendChild(h("p", { className: "cfp-foot" }, [d.footer || FOOTER].concat(badges)));
-
-    var trace = d.trace || [];
-    box.appendChild(h("details", { className: "cfp-trace" }, [
-      h("summary", { text: "How I got this · " + trace.length + " lookup" + (trace.length === 1 ? "" : "s") }),
-      trace.length
-        ? h("ol", {}, trace.map(function (t) {
-          return h("li", {}, [h("code", { text: t.tool + "(" + argText(t.args) + ")" }), " → " + (t.summary || "")]);
-        }))
-        : h("p", { text: "No lookups were needed." })
-    ]));
   }
 
   /* ---------- build ---------- */
@@ -342,24 +310,23 @@
     if (document.getElementById("cfAskPhone")) return;
 
     ui.clock = h("span", { className: "cfp-clock" });
-    var statusbar = h("div", { className: "cfp-statusbar" }, [ui.clock, h("span", { className: "cfp-island", "aria-hidden": "true" }), statusIcons()]);
 
     ui.presence = h("span", { className: "cfp-presence offline", "aria-hidden": "true" });
     ui.presenceText = h("span", {});
-    var back = h("button", { type: "button", className: "cfp-back", "aria-label": "Hide Ask CareForce", title: "Hide",
-      onclick: function () { setView("closed"); } }, [h("span", { "aria-hidden": "true", text: "‹" }), "Dashboard"]);
+    var back = h("button", { type: "button", className: "cfp-close", "aria-label": "Close Ask CareForce", title: "Close (Esc)",
+      onclick: function () { setView("closed"); } }, [h("span", { "aria-hidden": "true", text: "✕" })]);
     ui.clear = h("button", { type: "button", className: "cfp-clear", text: "Clear", onclick: function () {
       clear(ui.thread); ui.thread.appendChild(ui.welcome); ui.welcome.hidden = false; ui.clear.hidden = true; state.history = [];
     } });
     ui.clear.hidden = true;
     var header = h("div", { className: "cfp-header" }, [
-      back,
+      ui.clear,
       h("div", { className: "cfp-contact" }, [
         h("span", { className: "cfp-avatar" }, [h("img", { src: "logo.svg", alt: "" })]),
         h("strong", { id: "cfAskTitle", text: "Ask CareForce" }),
         h("small", {}, [ui.presence, ui.presenceText])
       ]),
-      ui.clear
+      back
     ]);
 
     ui.chips = h("div", { className: "cfp-chips" }, OFFLINE.questions.slice(0, CHIPS_SHOWN).map(chip));
@@ -376,7 +343,6 @@
     ui.typing.hidden = true;
     ui.thread = h("div", { className: "cfp-thread", "aria-live": "polite" }, [ui.welcome]);
 
-    ui.context = h("span", {});
     ui.input = h("textarea", { id: "askInput", rows: "1", maxlength: String(MAX_CHARS), "aria-label": "Your question",
       onkeydown: function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(ui.input.value); } },
       oninput: function () { ui.input.style.height = "auto"; ui.input.style.height = Math.min(ui.input.scrollHeight, 88) + "px"; } });
@@ -387,24 +353,24 @@
       [h("div", { className: "cfp-field" }, [ui.input, ui.send])]);
 
     var screen = h("div", { className: "cfp-screen" }, [
-      statusbar, header, ui.thread,
+      header, ui.thread,
       h("div", { className: "cfp-dock" }, [
-        h("p", { className: "cfp-context" }, [h("span", { text: "Asking about " }), ui.context]),
-        form, ui.note, h("span", { className: "cfp-home", "aria-hidden": "true" })
+        form, ui.note
       ])
     ]);
-    ui.phone = h("section", { id: "cfAskPhone", className: "cfp", role: "dialog", "aria-labelledby": "cfAskTitle" }, [
-      h("span", { className: "cfp-btn-side left1", "aria-hidden": "true" }), h("span", { className: "cfp-btn-side left2", "aria-hidden": "true" }),
-      h("span", { className: "cfp-btn-side right", "aria-hidden": "true" }), screen
-    ]);
+    ui.phone = h("section", { id: "cfAskPhone", className: "cfp", role: "dialog", "aria-labelledby": "cfAskTitle" }, [screen]);
     ui.launcher = h("button", { type: "button", className: "cfp-launcher", onclick: open, "aria-label": "Open Ask CareForce" },
       [h("span", { className: "cfp-avatar small" }, [h("img", { src: "logo.svg", alt: "" })]), "Ask CareForce", h("span", { className: "cfp-dot", "aria-hidden": "true" })]);
 
     document.body.appendChild(ui.phone);
     document.body.appendChild(ui.launcher);
-    makeDraggable(statusbar);
+    makeDraggable(header);
     makeDraggable(header);
     tick(); setInterval(tick, 20000);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.view === "open") { setView("closed"); ui.launcher.focus(); }
+    });
 
     // Any #ask link on the page opens the phone.
     document.addEventListener("click", function (e) {
@@ -417,12 +383,10 @@
       ui.phone.style.left = saved.left; ui.phone.style.top = saved.top; ui.phone.style.right = "auto";
     }
     var preset = new URLSearchParams(location.search).get("ask");
-    var startView = preset ? "open" : (saved.view === "closed" ? "closed" : (window.innerWidth < 700 ? "closed" : "open"));
+    var startView = preset || saved.view === "open" ? "open" : "closed";
     setMode("offline");
     setView(startView);
     if (startView === "open") ui.phone.classList.add("cfp-pop");
-    updateContext();
-    watchContext();
     // Shareable/demo links: index.html?ask=Which+countries+are+most+strained%3F asks once the mode is known.
     checkHealth(function () { if (preset) submit(preset.slice(0, MAX_CHARS)); });
   }
